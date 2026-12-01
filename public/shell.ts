@@ -34,6 +34,7 @@ const COMMON: Strings = {
     e_interrupted: "The app restarted during this call.", e_not_square: "The model returned a picture of another shape. Retry.", e_bad_answer: "The model's picture could not be read. Retry.",
     e_running: "A call is still running. Delete the picture when it ends.", e_encode: "This browser could not make a picture this large. Try a desktop browser.",
     e_runtime: "The model returned no picture. The usage limit of the Space's picture model may have been reached; try again later.",
+    e_limit: "The model's usage limit may have been reached.",
     e_detect_failed: "The picture could not be checked. Brush over the watermark by hand. {detail}", e_failed: "It failed: {detail}",
   },
   zh: {
@@ -54,6 +55,7 @@ const COMMON: Strings = {
     e_interrupted: "这次调用时应用重启了。", e_not_square: "模型返回的图片形状不对，请重试。", e_bad_answer: "无法读取模型返回的图片，请重试。",
     e_running: "还有一次调用没结束，结束后才能删除。", e_encode: "当前浏览器生成不了这么大的图片，请换电脑浏览器试试。",
     e_runtime: "模型没有返回图片，可能是 Space 图像模型的用量已用完，请稍后再试。",
+    e_limit: "模型用量可能已用完。",
     e_detect_failed: "自动查找失败，请手动涂抹水印。{detail}", e_failed: "处理失败：{detail}",
   },
 };
@@ -108,7 +110,9 @@ export const t = (key: string, vars: Record<string, string | number> = {}): stri
 /** An error as a sentence in the page's language. */
 export function explain(code: string, detail = ""): string {
   // What a Codex call that ended early leaves in the Space's ledger instead of its reason.
-  if (/Reading prompt from stdin|usage limit|no image produced|returned no picture/i.test(code)) return t("e_runtime");
+  const ended = /Reading prompt from stdin|usage limit|no image produced|returned no picture/i;
+  if (ended.test(code)) return t("e_runtime");
+  if (ended.test(detail)) detail = t("e_limit");
   return COMMON[lang][`e_${code}`] ? t(`e_${code}`, { detail }) : t("e_failed", { detail: detail || code });
 }
 const explainError = (e: unknown) => (e instanceof ApiError ? explain(e.code, e.message) : explain((e as Error).message));

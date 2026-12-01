@@ -2,7 +2,7 @@
 # (docs/app-packages.md, spec 2). Change it here, then `space app build watermark-eraser`.
 spec: 2
 name: watermark-eraser
-version: 0.1.1
+version: 0.1.2
 title: Watermark Eraser
 description: "Brush over a watermark, or let AI find it, and the Space's picture model rebuilds what was behind it. Only the brushed area and its soft edge change."
 icon: icon.svg
@@ -23,7 +23,8 @@ model:
   default: codex/intermediate
   tags:
     erase: codex/intermediate
-    detect: intermediate
+    # Reads pictures and answers in text. Without a claude runtime this falls to the default above.
+    detect: claude/intermediate
 # Background: the calls go on after the page is closed.
 launch:
   kind: process
