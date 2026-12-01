@@ -29,7 +29,7 @@
     <!-- Full-bleed: the bar and main fill the window; nothing frames the app. -->
     <header class="bar">
       <img class="logo" src="../icon.svg" alt="" />
-      <h1 data-i18n="title"></h1>
+      <h1 id="title"></h1>
       <div class="prefs">
         <div class="seg" role="group" id="langs">
           <button type="button" data-lang="zh" lang="zh-CN">中</button>
@@ -39,7 +39,11 @@
       </div>
     </header>
     <main>
-      <p id="message" data-i18n="loading"></p>
+      <div class="split">
+        <section id="panel"></section>
+        <section id="stage"></section>
+      </div>
+      <section id="history"></section>
     </main>
     <script type="module" src="./app.ts"></script>
   </body>
