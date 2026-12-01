@@ -2,10 +2,11 @@
 # (docs/app-packages.md, spec 2). Change it here, then `space app build watermark-eraser`.
 spec: 2
 name: watermark-eraser
-version: 0.1.2
+version: 0.1.3
 title: Watermark Eraser
 description: "Brush over a watermark, or let AI find it, and the Space's picture model rebuilds what was behind it. Only the brushed area and its soft edge change."
 icon: icon.svg
+repo: https://github.com/ericz-lab/watermark-eraser.git
 requires:
   spaceApi: 1
   bun: 1.3.0
